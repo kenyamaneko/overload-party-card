@@ -1,6 +1,6 @@
-name: Test viewpoint catalog
+name: Test case catalog
 
-# main の状態のテスト名からテスト観点カタログを作り、GitHub Pages に公開する。
+# main の状態のテスト名からテストケースカタログを作り、GitHub Pages に公開する。
 on:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ jobs:
     secrets: inherit
 
   publish:
-    name: Publish test viewpoint catalog
+    name: Publish test case catalog
     needs: test
     if: needs.test.outputs.code-changed == 'true'
     runs-on: ubuntu-latest
@@ -41,10 +41,10 @@ jobs:
         with:
           pattern: "go-test-*"
           merge-multiple: true
-      - name: Render test viewpoint catalog
+      - name: Render test case catalog
         uses: kenyamaneko/overload-party-common/.github/actions/test-catalog@main
         with:
-          title: card テスト観点カタログ
+          title: card テストケースカタログ
           sections: |
             外から見た振る舞い:単体テスト:go-json:go-test-unit.json:github.com/kenyamaneko/overload-party-card/internal/handler/,github.com/kenyamaneko/overload-party-card/internal/router
             内部の挙動:単体テスト:go-json:go-test-unit.json:github.com/kenyamaneko/overload-party-card/cmd/server,github.com/kenyamaneko/overload-party-card/internal/adapter/,github.com/kenyamaneko/overload-party-card/internal/cache,github.com/kenyamaneko/overload-party-card/internal/config,github.com/kenyamaneko/overload-party-card/internal/domain,github.com/kenyamaneko/overload-party-card/internal/repository,github.com/kenyamaneko/overload-party-card/internal/usecase
